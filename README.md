@@ -22,15 +22,16 @@ import torch
 torch.cuda.manual_seed_all(42)
 device = torch.device('cuda:1')
 
-model_name = 'model/VDJdb'
-model = T5ForConditionalGeneration.from_pretrained(
+model_name = 'keiwoo/Pep2Tcr-GRATCR'
+# model_name = 'keiwoo/Pep2Tcr-TCRGen'
+# model_name = 'keiwoo/Pep2Tcr-TCRT5'
+model = EncoderDecoderModel.from_pretrained(
     model_name, 
     dtype=torch.float16,    # If your device does not support `BF16` precision mode
                             # (GPU based on NVIDIA's Ampere and its subsequent architectures), you should comment this line.
-    local_files_only=True
     ).to(device)
 model.eval()
-tokenizer = AutoTokenizer.from_pretrained("keiwoo/RoBERTpep", do_lower_case=False)
+tokenizer = AutoTokenizer.from_pretrained(model_name, do_lower_case=False)
 
 sample_kwargs = {
     'do_sample': True,
@@ -38,10 +39,16 @@ sample_kwargs = {
     'top_p': 0.93,
     'temperature': 0.9,
     'num_return_sequences': 16,
+    'repetition_penalty': 1.1,
+    'no_repeat_ngram_size': 3,
+    'max_new_tokens': 24,
 }
 beam_kwargs = {
     'num_beams': 16,
     'num_return_sequences': 16,
+    'repetition_penalty': 1.1,
+    'no_repeat_ngram_size': 3,
+    'max_new_tokens': 24,
 }
 inputs = "AAGIGILTV"
 tokenized = tokenizer(" ".join(inputs), return_tensors="pt", ).to(device)
@@ -51,7 +58,7 @@ outputs = model.generate(**tokenized, **beam_kwargs) # If you want same sequence
 tcr = tokenizer.batch_decode(outputs, skip_special_tokens=True)
 tcr = [i.replace(' ', '') for i in tcr]
 print(tcr)
-# ['CAISESNFGNEKLTF', 'CAISESGLGQPQHF', 'CAISESGGGADGLTF', ...]
+# ['CASSQEGLAGGTDTQYF', 'CASSQEGLAGGYNEQFF', 'CASSQDPGLAGGYNEQFF', ...]
 ```
 
 ### 3. Reproduce the model
