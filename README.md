@@ -14,7 +14,7 @@ cuda=13.0
 ```
 There is no feature or function needing specific version of package, you can run in your existing Python environment conveniently. 
 
-### 2. Run the model
+### 2. Run the generation
 ```
 from transformers import EncoderDecoderModel, AutoTokenizer  
 import torch
