@@ -15,7 +15,7 @@ cuda=13.0
 There is no feature or function needing specific version of package, you can run in your existing Python environment conveniently. 
 
 ### 2. Run the generation
-The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and will automatically download. If your machine is offline, please download them manually and replace `model_name` with download path.
+The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and will automatically download. If your machine is offline, please download them manually and replace `model_name` with download or path.
 ```
 from transformers import EncoderDecoderModel, AutoTokenizer  
 import torch
@@ -63,4 +63,8 @@ print(tcr)
 ```
 
 ### 3. Reproduce the model
-Change the dataset and save path at [line 17](./train.py#L17) and [line 18](./train.py#L18). Run `CUDA_VISIBLE_DEVICES=1 python train.py`
+Change the dataset and save path at [line 17](./train.py#L17) and [line 18](./train.py#L18). Simply run `CUDA_VISIBLE_DEVICES=1 python train.py` (edit CUDA_VISIBLE_DEVICES according to your machine and make sure it only has a **single** number to train on single GPU).
+
+If you want to use different dataset, make sure it is saved in the same JSON line format as we provide. After that, you can replace `model_name` with model path to test and generate using code above.
+
+> If your device does not support `BF16` precision mode (GPU based on NVIDIA's Ampere and its subsequent architectures), you should set `bf16=False` at [line 187](./train.py#L187) which will cost 4x time more than at most.

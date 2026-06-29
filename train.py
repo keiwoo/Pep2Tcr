@@ -185,7 +185,6 @@ args=Seq2SeqTrainingArguments(
     learning_rate=0.0001,
     save_total_limit=2,
     bf16=True,
-    bf16_full_eval=True,
     do_train=True,
     )
 
