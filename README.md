@@ -15,6 +15,7 @@ cuda=13.0
 There is no feature or function needing specific version of package, you can run in your existing Python environment conveniently. 
 
 ### 2. Run the generation
+The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and will automatically download. If your machine is offline, please download them manually and replace `model_name` with download path.
 ```
 from transformers import EncoderDecoderModel, AutoTokenizer  
 import torch
