@@ -68,3 +68,12 @@ Change the dataset and save path at [line 17](./train.py#L17) and [line 18](./tr
 If you want to use different dataset, make sure it is saved in the same JSON line format as we provide. After that, you can replace `model_name` with model path to test and generate using code above.
 
 > If your device does not support `BF16` precision mode (GPU based on NVIDIA's Ampere and its subsequent architectures), you should set `bf16=False` at [line 187](./train.py#L187) which will cost 4x time more than at most.
+
+## Acknowledgment
+We express our thanks to these researches.
+
+>Zhou Z, Chen J, Lin S et al. GRATCR: epitope-specific T cell receptor sequence generation with data-efficient pre-trained models. IEEE J Biomed Health Inform 2025;29:2271–83.
+>
+>Zhang P, Prabhu S, Grama G et al. Self-contemplating in-context learning enhances T cell receptor generation for novel epitopes. Proceedings of the 20th Machine Learning in Computational Biology meeting 2025;311:251–69.
+>
+>Karthikeyan D, Bennett SN, Reynolds AG et al. Conditional generation of real antigen-specific T cell receptor sequences. Nat Mach Intell 2025;7:1494–509.
