@@ -2,7 +2,7 @@ import torch
 import numpy as np
 from datasets import load_dataset
 from transformers import (
-    BertTokenizer,
+    AutoTokenizer,
     EncoderDecoderModel, 
     Seq2SeqTrainer,
     Seq2SeqTrainingArguments,
@@ -22,7 +22,7 @@ raw_datasets = load_dataset(
 )
 
 column_names = raw_datasets["train"].column_names
-tokenizer = BertTokenizer.from_pretrained(
+tokenizer = AutoTokenizer.from_pretrained(
     "keiwoo/RoBERTpep",
     do_lower_case=False
 )

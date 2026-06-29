@@ -62,3 +62,4 @@ print(tcr)
 ```
 
 ### 3. Reproduce the model
+Change the dataset and save path at [line 17](./train.py#L17) and [line 18](./train.py#L18). Run `CUDA_VISIBLE_DEVICES=1 python train.py`
