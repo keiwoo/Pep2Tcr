@@ -1,0 +1,6 @@
+
+-nstruct 500
+-dock_pert 3 8
+
+-ex1
+-ex2aro
