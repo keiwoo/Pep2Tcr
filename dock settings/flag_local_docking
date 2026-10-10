@@ -1,0 +1,13 @@
+# -in:file:s input/1bd2.pdb
+# -in:file:native input/1bd2_native.pdb
+# -unboundrot input/1bd2.pdb
+
+-nstruct 500
+-dock_pert 3 8
+
+-ex1
+-ex2aro
+
+# -out:path:all output
+# -out:suffix _local_dock
+
