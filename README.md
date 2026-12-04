@@ -1,4 +1,4 @@
-This repository contains relevant information of our research article *'Leveraging contrastive learning for conditional and robust TCR sequence generation'*.
+This repository contains relevant information of our research article [Leveraging contrastive learning for conditional and robust TCR sequence generation](https://doi.org/10.1021/acs.jcim.6c02823).
 
 ## Reproduce quickly
 
