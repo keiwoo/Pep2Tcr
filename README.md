@@ -20,7 +20,7 @@ The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and 
 from transformers import EncoderDecoderModel, AutoTokenizer  
 import torch
 
-torch.cuda.manual_seed_all(42)
+torch.cuda.manual_seed_all(42) # If you want different sequences every generation using sample, uncomment this line. 
 device = torch.device('cuda:1')
 
 model_name = 'keiwoo/Pep2Tcr-GRATCR'
